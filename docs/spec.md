@@ -4,7 +4,7 @@ Status: source implementation, 27 October 2026. The editor, local media/portabil
 
 ## Intent and evidence
 
-Alvaro's [personal project queue](https://app.notion.com/p/311a1ee8bd06805caa21c5306dd315ac), page ID `311a1ee8bd06805caa21c5306dd315ac`, calls for Linen as an open-source alternative to Bento. The exact source quote, primary Bento references, inventory findings and limitations are maintained in [source and publishing research](research/2026/10-27/source-and-publishing.md).
+Alvaro's [personal project queue](https://app.notion.com/p/311a1ee8bd06805caa21c5306dd315ac), page ID `311a1ee8bd06805caa21c5306dd315ac`, calls for Linen as an open-source alternative to Bento. The exact source quote, primary Bento references, inventory findings and limitations are maintained in [source and publishing research](research/publishing/evidence/source-and-publishing.md).
 
 The product outcome is a person creating, arranging and sharing their own public profile page without writing code. A visitor can see that person's content at a stable address. The author can later update that same address. This is a proposed implementation contract derived from the brief and Bento's documented experience, not a claim that the queue explicitly enumerates every requirement below.
 
@@ -46,7 +46,7 @@ Exact endpoint names can change; the following behavior must remain consistent a
 
 ## Publishing and the free constraint
 
-Stable persistent public profiles remain required. A serialized URL snapshot, read-only preview or downloadable ZIP alone does not satisfy this contract. The [research comparison](research/2026/10-27/source-and-publishing.md#publishing-options) records what each approach omits.
+Stable persistent public profiles remain required. A serialized URL snapshot, read-only preview or downloadable ZIP alone does not satisfy this contract. The [research comparison](research/publishing/evidence/source-and-publishing.md#publishing-options) records what each approach omits.
 
 The proposed service would use an actually free plan and bounded usage. This research does not authorize a paid subscription, paid trial, metered Starter plan, automatic upgrade or chargeable overage. The owner's explicit no-paid-Supabase decision remains in force; an existing Vercel team plan has not been audited here. Capacity is a readiness question, not a reason to remove publishing from the product.
 

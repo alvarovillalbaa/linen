@@ -1,6 +1,6 @@
 # Linen
 
-This directory contains Linen's application and backend source. Read `docs/spec.md`, `docs/implementation-contract.md` and `docs/research/2026/10-27/source-and-publishing.md` before acting. `README.md` is the entry point; dated source/release evidence belongs in `docs/results/`.
+This directory contains Linen's application and backend source. Read `docs/spec.md`, `docs/implementation-contract.md` and `docs/research/publishing/evidence/source-and-publishing.md` before acting. `README.md` is the entry point; dated source/release evidence belongs in `docs/results/`.
 
 - `docs/spec.md` owns the product and acceptance contract. The implementation contract owns shared types/API decisions. The research note owns source evidence, publishing comparisons and proof limits.
 - Persistent public profiles, durable media and updates at the same public address remain required. Static export and preview links supplement publishing; they do not replace it.

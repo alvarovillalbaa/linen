@@ -25,7 +25,7 @@ The publishing source provides stable `/@handle` pages, separate draft/published
 | Browser publishing client | [`lib/client.ts`](lib/client.ts) |
 | Next API relay and public pages | [`app/`](app/), [`lib/server/`](lib/server/) |
 | Isolated persistence and media ownership | [`convex/`](convex/README.md) |
-| Intent, shared contracts and provenance | [`docs/spec.md`](docs/spec.md), [`docs/implementation-contract.md`](docs/implementation-contract.md), [research](docs/research/2026/10-27/source-and-publishing.md) |
+| Intent, shared contracts and provenance | [`docs/spec.md`](docs/spec.md), [`docs/implementation-contract.md`](docs/implementation-contract.md), [research](docs/research/publishing/evidence/source-and-publishing.md) |
 | Current evidence and missing acceptance | [Source readiness](docs/results/2026/10-27/source-readiness.md) |
 
 ## Development
@@ -50,10 +50,12 @@ npm run test:frontend
 
 ## Publishing and ownership
 
-Capacity and provider eligibility must be verified before provisioning. The source assumes an isolated Convex deployment plus a compatible Next host; an existing Vercel plan or a nominal $0 price is not proof of free capacity or permitted use. See the [publishing comparison](docs/research/2026/10-27/source-and-publishing.md#publishing-options) and [backend readiness](convex/README.md) for the exact pending gates and configuration.
+Capacity and provider eligibility must be verified before provisioning. The source assumes an isolated Convex deployment plus a compatible Next host; an existing Vercel plan or a nominal $0 price is not proof of free capacity or permitted use. See the [publishing comparison](docs/research/publishing/evidence/source-and-publishing.md#publishing-options) and [backend readiness](convex/README.md) for the exact pending gates and configuration.
 
 An owner capability is generated and saved locally before claiming a handle. Cloud drafts save independently of public publication. Handle/page identities stay fixed after a successful claim. Losing all copies of the private owner key makes recovery unavailable; there is no email account or password-reset service. A preview key is separate, read-only and revocable. Anyone with a public page, public media or downloaded export may retain a copy; unpublish/deletion controls future service access.
 
 Source limits are 32 cards, 128 KiB page JSON, 8 MiB per image, 32 MiB per video and 64 MiB media per page. JPEG, PNG, WebP, GIF, MP4 and WebM uploads receive signature checks. The backend additionally caps reservations, total reserved storage and lifetime claims/upload links. These bounds do not establish provider capacity or complete abuse protection. Direct uploads and orphan cleanup require the acceptance described in the backend notes before enabling a public service.
 
 Linen is independently authored and MIT licensed. Bento is a product reference; its branding, source and assets are not included. Optional accounts, custom domains, analytics, collaboration and monetization are outside this source release.
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
