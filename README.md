@@ -4,6 +4,22 @@
 > **Project family:** [Web & Creative Apps](https://github.com/alvarovillalbaa#web-and-creative-apps) · **Area:** Publishing
 <!-- project-family:end -->
 
+**Arrange a profile, check the reading order on mobile and take the page with you.**
+
+[![Linen two-card editor with name, bio, theme controls and a live profile preview](docs/launch/preview.png)](docs/launch/index.html)
+
+[Interactive demo](docs/launch/index.html) · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five walkthroughs](docs/launch/use-cases.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+**Try it offline.** Download the demo with GitHub’s **Download raw file** button and open the HTML file in a browser. No sign-in, API key or network connection is needed. Edit a two-card study, change the theme and swap the cards. The study resets on refresh. The full editor adds media, saved drafts and portable ZIP exports. Hosted publishing is pending.
+
+**Install and start the local editor** from a checkout with Node 24 after the storage preflight and approvals described in [Development](#development). The downloaded study above works independently of this setup.
+
+```sh
+npm ci && npm run dev
+```
+
+---
+
 A little space for everything you do. An open-source profile builder for links, projects, notes, photos, video, music and places.
 
 **Source release; hosting is pending.** One [desktop editor journey](docs/results/2026/11-11/editor-attempt1.md) passed against the real local production build. Three unfinished journeys have a [queued recovery run](https://github.com/alvarovillalbaa/linen/actions/runs/43095738552); the first overall-failed attempt and its originals remain preserved. This is partial browser qualification. The owner left the free-capacity check pending. No provider account, service, environment setting or paid plan has been created. Persistent public publishing remains required before this project can be called complete.

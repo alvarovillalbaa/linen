@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Linen | Interactive guide</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#84442c;--paper:#f6f3ed;--ink:#372823;--hair:color-mix(in srgb,var(--ink) 15%,transparent);--soft:color-mix(in srgb,var(--accent) 10%,white)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto;padding:28px 0}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:26px;border-bottom:1px solid var(--hair);padding-bottom:17px}
+header b{font-size:23px;letter-spacing:-.7px}header b::before{content:"";vertical-align:0;display:inline-block;width:17px;height:17px;transform:rotate(15deg);background:var(--accent);margin-right:11px;border-radius:4px}
+small,.key{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.key{color:var(--accent)}
+h1,h2,p{margin:0 0 12px}
+h1{font-size:clamp(34px,4vw,48px);line-height:1.04;letter-spacing:-.05em}
+h2{font-size:26px;letter-spacing:-.04em}
+.layout{display:grid;grid-template-columns:37% 1fr;gap:22px;align-items:stretch;margin-top:24px}
+section{min-width:0;background:#fff;border:1px solid var(--hair);border-radius:18px;padding:26px}
+input,button{font:inherit;color:inherit;background:white;border:1px solid var(--hair);border-radius:9px;padding:10px 14px}
+input{display:block;width:100%;margin:5px 0 14px}
+label{display:block;font-weight:600;font-size:14px}
+label input{font-size:16px;font-weight:400}
+button{font-size:14px;font-weight:650;cursor:pointer}
+button:hover:enabled{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+button[aria-pressed=true],.solid{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #1971ff;outline-offset:3px}
+code,.mono{font:15px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.hint{font-size:14px}
+
+h1,header b{font-family:Georgia,serif;font-weight:400}
+header b{font-size:32px}
+.layout{grid-template-columns:34% 1fr}
+.themePicker{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.themePicker button{padding:9px 13px}
+#canvas{--base:#efe4d4;--card:#fffaf0;--type:#422f26;--accent2:#ba502d;background:var(--base);color:var(--type);padding:24px;min-height:440px;display:flex;align-items:center}
+#canvas[data-theme=paper]{--base:#edeff0;--card:#fff;--type:#1a253b;--accent2:#2548b1}
+#canvas[data-theme=rose]{--base:#f3dddc;--card:#fff7f4;--type:#4c1727;--accent2:#a32e55}
+#canvas[data-theme=night]{--base:#1a2030;--card:#2a3448;--type:#f8efd9;--accent2:#b8d7f0}
+#canvas.serif{font-family:Georgia,serif}
+#preview{width:100%;margin:auto;min-width:0;overflow-wrap:anywhere}
+#preview.narrow{max-width:330px}
+#title{font-size:clamp(34px,4.2vw,55px);line-height:1;letter-spacing:-.05em;margin:0 0 12px}
+#bio{font-size:19px;margin-bottom:26px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.narrow #cards{grid-template-columns:1fr}
+article{border-radius:17px;background:var(--card);padding:20px;min-height:174px;display:flex;flex-direction:column;justify-content:space-between}
+article b{font-size:28px;line-height:1.04;letter-spacing:-.04em;margin-top:8px;font-weight:500}
+article small{color:var(--accent2)}
+#project{background:var(--accent2);color:var(--card)}
+#project small{color:inherit}
+svg{color:inherit;width:100%;height:64px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+@media(max-width:550px){#cards{grid-template-columns:1fr}#canvas{padding:17px}}
+
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+section{padding:18px}main{padding-top:15px}header{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Linen</b><small>Profile study · local only</small><button id="reset">Reset</button></header>
+
+<div class="row"><h1>Make a page your own.</h1>
+<div><button id="font" aria-pressed="true">Serif type</button> <button id="mobile" aria-pressed="false">Narrow preview</button></div></div>
+<div class="layout">
+<section>
+<label>Name<input id="name" maxlength="40"></label>
+<label>Bio<input id="summary" maxlength="95"></label>
+<label>Project<input id="work" maxlength="40"></label>
+<small class="key">Theme</small>
+<div class="themePicker" role="group" aria-label="Theme">
+<button id="paper">Paper</button><button id="oat">Oat</button><button id="night">Night</button><button id="rose">Rose</button>
+</div>
+<button id="order" class="solid">Swap cards ⇄</button>
+</section>
+<section id="canvas" aria-label="Live profile" class="serif" data-theme="oat">
+<div id="preview">
+<h2 id="title"></h2>
+<p id="bio"></p>
+<div id="cards">
+<article id="project">
+<small>Selected project</small>
+<svg aria-hidden="true" viewBox="0 0 200 60" fill="none" stroke="currentColor">
+<g transform="translate(100,30)">
+<ellipse rx="87" ry="25"/><ellipse rx="73" ry="25"/><ellipse rx="59" ry="25"/><ellipse rx="45" ry="25"/><ellipse rx="31" ry="25"/><ellipse rx="17" ry="25"/><ellipse rx="4" ry="25"/>
+</g></svg>
+<b id="projectName"></b>
+</article>
+<article id="note"><small>Field note &nbsp; / &nbsp; 01</small><b>The best light arrives after the rain.</b></article>
+</div>
+</div>
+</section>
+</div>
+<p class="hint" style="margin-top:16px">This two-card study lives in memory. Refresh to start over. The full editor adds draft storage, media, backups and static export.</p>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+
+const themes = ['paper','oat','night','rose'];
+function theme(name) {
+  el('canvas').dataset.theme = name;
+  for (const id of themes) el(id).setAttribute('aria-pressed',String(name === id));
+}
+function update() {
+  el('title').textContent = el('name').value || 'Your name';
+  el('bio').textContent = el('summary').value || 'Your introduction';
+  el('projectName').textContent = el('work').value || 'New project';
+}
+for (const id of themes) el(id).onclick = () => theme(id);
+for (const id of ['name','summary','work']) el(id).oninput = update;
+el('font').onclick = () => el('font').setAttribute('aria-pressed',String(el('canvas').classList.toggle('serif')));
+el('mobile').onclick = () => el('mobile').setAttribute('aria-pressed',String(el('preview').classList.toggle('narrow')));
+el('order').onclick = () => el('cards').append(el('cards').firstElementChild);
+el('reset').onclick = () => {
+  el('name').value = 'Cora Sol';
+  el('summary').value = 'Photographer and printmaker based in Porto.';
+  el('work').value = 'Tidal rhythms';
+  el('cards').prepend(el('project'));
+  el('canvas').classList.add('serif');
+  el('preview').classList.remove('narrow');
+  el('font').setAttribute('aria-pressed','true');
+  el('mobile').setAttribute('aria-pressed','false');
+  theme('oat');
+  update();
+};
+el('reset').click();
+</script>
+</body>
+</html>
